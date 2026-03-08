@@ -29,6 +29,29 @@
 
 {% endif %}
 
+{% if weather %}
+
+<p>Sunrise: {{ weather.sunrise }}</p>
+<p>Sunset: {{ weather.sunset }}</p>
+
+{% endif %}
+
+{% if forecast %}
+
+<h3>7 Day Forecast</h3>
+
+<ul>
+{% for day in forecast %}
+
+<li>
+{{ day.time }} - {{ day.temp }} °C - {{ day.weather }}
+</li>
+
+{% endfor %}
+</ul>
+
+{% endif %}
+
 {% if air_quality %}
 
 <h3>Air Quality</h3>
@@ -36,6 +59,31 @@
 <p>PM10: {{ air_quality.pm10 }}</p>
 <p>PM2.5: {{ air_quality.pm2_5 }}</p>
 <p>Ozone: {{ air_quality.ozone }}</p>
+
+{% endif %}
+
+{% if alerts %}
+
+<h3>Weather Alerts</h3>
+
+<ul>
+{% for alert in alerts %}
+
+<li>
+<strong>{{ alert.event }}</strong> - {{ alert.description }}
+</li>
+
+{% endfor %}
+</ul>
+
+{% endif %}
+
+{% if history %}
+
+<h3>Weather Comparison</h3>
+
+<p>Temperature: {{ history.temp }} °C</p>
+<p>Humidity: {{ history.humidity }}%</p>
 
 {% endif %}
 
