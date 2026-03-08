@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Favorite Cities</title>
+</head>
+
+<body>
+
+<h2>Favorite Cities</h2>
+
+<ul>
+
+{% for city in cities %}
+
+<li>{{ city[0] }}</li>
+
+{% endfor %}
+
+</ul>
+
+<a href="/">Back to Home</a>
+
+</body>
+</html>
