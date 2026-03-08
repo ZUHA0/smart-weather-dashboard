@@ -3,7 +3,6 @@ from config import API_KEY, BASE_URL
 
 
 def get_weather(city):
-
     params = {
         "q": city,
         "appid": API_KEY,
@@ -19,7 +18,9 @@ def get_weather(city):
             "city": data["name"],
             "temperature": data["main"]["temp"],
             "humidity": data["main"]["humidity"],
-            "description": data["weather"][0]["description"]
+            "description": data["weather"][0]["description"],
+            "lat": data["coord"]["lat"],
+            "lon": data["coord"]["lon"]
         }
 
         return weather_data

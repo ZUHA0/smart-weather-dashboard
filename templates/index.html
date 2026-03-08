@@ -29,5 +29,15 @@
 
 {% endif %}
 
+{% if air_quality %}
+
+<h3>Air Quality</h3>
+
+<p>PM10: {{ air_quality.pm10 }}</p>
+<p>PM2.5: {{ air_quality.pm2_5 }}</p>
+<p>Ozone: {{ air_quality.ozone }}</p>
+
+{% endif %}
+
 </body>
 </html>

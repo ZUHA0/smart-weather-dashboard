@@ -1,3 +1,4 @@
+from air_quality import get_air_quality
 from flask import Flask, render_template, request
 from weather_api import get_weather
 
@@ -8,13 +9,17 @@ app = Flask(__name__)
 def index():
 
     weather = None
+    air_quality = None
 
     if request.method == "POST":
-
         city = request.form.get("city")
+
         weather = get_weather(city)
 
-    return render_template("index.html", weather=weather)
+        if weather:
+            air_quality = get_air_quality(weather["lat"], weather["lon"])
+
+    return render_template("index.html", weather=weather, air_quality=air_quality)
 
 
 if __name__ == "__main__":
