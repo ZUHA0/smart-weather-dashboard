@@ -29,6 +29,29 @@
 
 {% endif %}
 
+{% if weather %}
+
+<p>Sunrise: {{ weather.sunrise }}</p>
+<p>Sunset: {{ weather.sunset }}</p>
+
+{% endif %}
+
+{% if forecast %}
+
+<h3>7 Day Forecast</h3>
+
+<ul>
+{% for day in forecast %}
+
+<li>
+{{ day.time }} - {{ day.temp }} °C - {{ day.weather }}
+</li>
+
+{% endfor %}
+</ul>
+
+{% endif %}
+
 {% if air_quality %}
 
 <h3>Air Quality</h3>
