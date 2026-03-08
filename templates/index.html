@@ -62,5 +62,30 @@
 
 {% endif %}
 
+{% if alerts %}
+
+<h3>Weather Alerts</h3>
+
+<ul>
+{% for alert in alerts %}
+
+<li>
+<strong>{{ alert.event }}</strong> - {{ alert.description }}
+</li>
+
+{% endfor %}
+</ul>
+
+{% endif %}
+
+{% if history %}
+
+<h3>Weather Comparison</h3>
+
+<p>Temperature: {{ history.temp }} °C</p>
+<p>Humidity: {{ history.humidity }}%</p>
+
+{% endif %}
+
 </body>
 </html>
