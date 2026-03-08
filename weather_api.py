@@ -20,7 +20,9 @@ def get_weather(city):
             "humidity": data["main"]["humidity"],
             "description": data["weather"][0]["description"],
             "lat": data["coord"]["lat"],
-            "lon": data["coord"]["lon"]
+            "lon": data["coord"]["lon"],
+            "sunrise": data["sys"]["sunrise"],
+            "sunset": data["sys"]["sunset"]
         }
 
         return weather_data
